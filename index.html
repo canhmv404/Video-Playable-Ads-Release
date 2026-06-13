@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tải Playable Studio — Ứng dụng desktop</title>
+<meta name="description" content="Tải Playable Studio cho macOS và Windows — chuyển video thành playable ads cho TikTok, Google, Mintegral, Unity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ECEDF1;
+  --surface:#FFFFFF;
+  --surface-2:#FAFAFB;
+  --surface-3:#F4F4F6;
+  --ink:#1B1B22;
+  --ink-2:#3C3C46;
+  --muted:#73737F;
+  --faint:#9A9AA6;
+  --line:#E7E7EC;
+  --line-2:#EDEDF1;
+  --accent:#4B3FE4;
+  --accent-600:#3C31C9;
+  --accent-700:#2F26A8;
+  --accent-soft:#ECEBFC;
+  --accent-soft-2:#F4F3FE;
+  --success:#1E9E5A;
+  --success-soft:#E5F4EC;
+  --warn:#C07A12;
+  --warn-soft:#FBF0DC;
+  --danger:#D8453F;
+  --danger-soft:#FBE9E8;
+  --radius:14px;
+  --radius-sm:10px;
+  --shadow-win:0 1px 1px rgba(20,20,40,.05),0 18px 44px -14px rgba(24,24,55,.34),0 50px 90px -30px rgba(24,24,55,.30);
+  --shadow-card:0 1px 2px rgba(20,20,40,.04);
+  --shadow-pop:0 10px 34px -10px rgba(24,24,55,.32);
+  --font:'Onest',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--font);
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 700px at 18% -10%, #F4EEFF 0%, rgba(244,238,255,0) 55%),
+    radial-gradient(1000px 650px at 110% 120%, #E4ECFB 0%, rgba(228,236,251,0) 55%),
+    var(--paper);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  line-height:1.5;
+}
+a{color:inherit}
+::selection{background:var(--accent-soft);color:var(--accent-700)}
+.wrap{width:min(1080px,92vw);margin:0 auto}
+
+/* ============ TOP NAV ============ */
+.nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(12px);background:rgba(236,237,241,.72);border-bottom:1px solid rgba(20,20,40,.06)}
+.nav__in{display:flex;align-items:center;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:15.5px;letter-spacing:-.01em}
+.mark{
+  width:30px;height:30px;border-radius:9px;flex:0 0 auto;
+  background:linear-gradient(150deg,var(--accent),#6D5BF0);
+  display:grid;place-items:center;box-shadow:0 3px 9px -2px rgba(75,63,228,.55);
+}
+.mark svg{width:17px;height:17px;color:#fff}
+.nav__spacer{flex:1}
+.verpill{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.verpill .vdot{width:6px;height:6px;border-radius:50%;background:var(--success)}
+.nav__link{font-size:13.5px;font-weight:600;color:var(--muted);text-decoration:none;transition:.15s}
+.nav__link:hover{color:var(--ink)}
+
+/* ============ HERO ============ */
+.hero{padding:60px 0 26px}
+.hero__grid{display:grid;grid-template-columns:1fr 0.92fr;gap:54px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 11.5px/1 var(--font);letter-spacing:.11em;text-transform:uppercase;color:var(--accent-700);background:var(--accent-soft);padding:7px 12px;border-radius:999px}
+h1{font-size:52px;line-height:1.04;letter-spacing:-.025em;margin:18px 0 0;font-weight:800}
+.lede{font-size:17px;color:var(--ink-2);margin:16px 0 0;max-width:30em}
+.relbadge{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:13px;color:var(--muted)}
+.relbadge b{color:var(--ink-2);font-weight:600}
+.relbadge .sep{width:4px;height:4px;border-radius:50%;background:var(--faint)}
+
+/* download buttons */
+.dlrow{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
+.dlbtn{
+  display:flex;align-items:center;gap:13px;text-decoration:none;cursor:pointer;
+  background:var(--ink);color:#fff;border:0;
+  padding:14px 20px 14px 17px;border-radius:13px;
+  transition:.16s;min-width:212px;
+  box-shadow:0 10px 24px -12px rgba(24,24,55,.5);
+}
+.dlbtn:hover{transform:translateY(-1px);box-shadow:0 16px 30px -12px rgba(24,24,55,.55)}
+.dlbtn__ic{width:26px;height:26px;flex:0 0 auto;display:grid;place-items:center}
+.dlbtn__ic svg{width:24px;height:24px;color:#fff}
+.dlbtn__tx{display:flex;flex-direction:column;line-height:1.15;text-align:left}
+.dlbtn__top{font-size:11.5px;color:rgba(255,255,255,.62);font-weight:500}
+.dlbtn__main{font-size:16px;font-weight:700;letter-spacing:-.01em}
+.dlbtn--alt{background:var(--surface);color:var(--ink);border:1.4px solid var(--line)}
+.dlbtn--alt:hover{border-color:#CFCFDA}
+.dlbtn--alt .dlbtn__ic svg{color:var(--ink)}
+.dlbtn--alt .dlbtn__top{color:var(--faint)}
+.dlmeta{display:flex;gap:26px;margin-top:14px;flex-wrap:wrap}
+.dlmeta__col{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:3px;min-width:212px}
+.dlmeta__col b{color:var(--ink-2);font-weight:600}
+.freenote{margin-top:20px;font-size:12.5px;color:var(--faint);display:flex;align-items:center;gap:8px}
+.freenote svg{width:15px;height:15px;color:var(--success)}
+
+/* hero window mockup */
+.mock{
+  background:var(--surface);border-radius:16px;border:1px solid rgba(20,20,40,.07);
+  box-shadow:var(--shadow-win);overflow:hidden;transform:rotate(.6deg);
+}
+.mock__bar{height:40px;display:flex;align-items:center;gap:11px;padding:0 14px;border-bottom:1px solid var(--line-2);background:linear-gradient(180deg,#fff,#FCFCFD)}
+.traffic{display:flex;gap:7px}
+.traffic i{width:11px;height:11px;border-radius:50%;display:block}
+.traffic i:nth-child(1){background:#FF5F57}
+.traffic i:nth-child(2){background:#FEBC2E}
+.traffic i:nth-child(3){background:#28C840}
+.mock__title{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--ink-2);margin:0 auto}
+.mock__title .mark{width:18px;height:18px;border-radius:6px}
+.mock__title .mark svg{width:11px;height:11px}
+.mock__body{padding:18px 18px 22px}
+.mock__label{font:600 9.5px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:0 0 9px}
+.mock__drop{border:1.6px dashed #D6D6E0;border-radius:12px;padding:18px;display:flex;align-items:center;gap:12px;background:var(--surface-2)}
+.mock__drop .ph{width:38px;height:38px;border-radius:9px;background:var(--accent-soft);display:grid;place-items:center;flex:0 0 auto}
+.mock__drop .ph svg{width:19px;height:19px;color:var(--accent)}
+.mock__drop .t1{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.mock__drop .t2{font-size:11px;color:var(--muted)}
+.mock__plats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.pchip{border:1.3px solid var(--line);border-radius:10px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:7px;background:var(--surface)}
+.pchip--on{border-color:var(--accent);background:var(--accent-soft-2);box-shadow:0 0 0 3px rgba(75,63,228,.1)}
+.pchip__t{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-weight:800;font-size:11px;color:#fff}
+.pchip__n{font-size:9.5px;font-weight:600;color:var(--ink-2)}
+.mock__cta{margin-top:16px;height:38px;border-radius:10px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:700}
+.mock__cta svg{width:15px;height:15px}
+
+/* ============ SECTION SHELL ============ */
+section.block{padding:30px 0}
+.shead{display:flex;align-items:baseline;gap:14px;margin-bottom:20px}
+.shead h2{font-size:24px;letter-spacing:-.02em;margin:0;font-weight:700}
+.shead .skip{font-size:12.5px;color:var(--faint);font-weight:500}
+
+/* release notes */
+.relcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-card);overflow:hidden}
+.relcard__head{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line-2);background:var(--surface-2)}
+.relcard__head .tag{font:600 11px/1 var(--mono);color:var(--accent-700);background:var(--accent-soft);padding:6px 10px;border-radius:7px}
+.relcard__head .date{font-size:12.5px;color:var(--muted);margin-left:auto}
+.notes{list-style:none;margin:0;padding:16px 20px 18px;display:grid;gap:11px}
+.notes li{display:flex;gap:11px;font-size:14px;color:var(--ink-2)}
+.notes li svg{width:17px;height:17px;color:var(--accent);flex:0 0 auto;margin-top:1px}
+
+/* ============ FIRST-RUN GUIDE ============ */
+.guide{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.gcol{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-card);padding:22px 22px 24px}
+.gcol__head{display:flex;align-items:center;gap:11px;padding-bottom:16px;margin-bottom:6px;border-bottom:1px solid var(--line-2)}
+.osic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto}
+.osic--mac{background:#1B1B22}
+.osic--win{background:#0A6CF1}
+.osic svg{width:20px;height:20px;color:#fff}
+.gcol__head .gt{font-size:16px;font-weight:700;letter-spacing:-.01em}
+.gcol__head .gs{font-size:11.5px;color:var(--muted);font-weight:500}
+.steps{list-style:none;margin:0;padding:8px 0 0;counter-reset:s}
+.steps>li{position:relative;padding:0 0 22px 42px;counter-increment:s}
+.steps>li:last-child{padding-bottom:0}
+.steps>li::before{
+  content:counter(s);position:absolute;left:0;top:0;
+  width:27px;height:27px;border-radius:50%;
+  background:var(--accent-soft);color:var(--accent-700);
+  font-weight:700;font-size:13px;display:grid;place-items:center;
+  border:1.5px solid #DCD9FB;
+}
+.steps>li:not(:last-child)::after{
+  content:"";position:absolute;left:13px;top:30px;bottom:6px;width:1.5px;background:var(--line);
+}
+.steps .stt{font-size:14px;font-weight:700;color:var(--ink);margin:3px 0 4px}
+.steps .sdesc{font-size:13.5px;color:var(--ink-2);margin:0}
+.steps .sdesc + .sdesc{margin-top:6px}
+kbd{font:600 12px/1.4 var(--mono);background:var(--surface-3);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 7px;color:var(--ink-2);white-space:nowrap}
+.path{font:500 12.5px/1.5 var(--mono);color:var(--accent-700)}
+.errbox{margin:7px 0 0;display:flex;gap:9px;background:var(--danger-soft);border:1px solid #F2CFCD;border-radius:9px;padding:9px 11px;font-size:12.5px;color:#9B302B;line-height:1.45}
+.errbox svg{width:15px;height:15px;flex:0 0 auto;margin-top:1px;color:var(--danger)}
+.okbox{margin:7px 0 0;display:flex;gap:9px;background:var(--success-soft);border:1px solid #C7E6D4;border-radius:9px;padding:9px 11px;font-size:12.5px;color:#0F7A45;line-height:1.45}
+.okbox svg{width:15px;height:15px;flex:0 0 auto;margin-top:1px;color:var(--success)}
+.tip{margin-top:18px;display:flex;gap:10px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.tip svg{width:16px;height:16px;flex:0 0 auto;color:var(--accent);margin-top:1px}
+.tip b{color:var(--ink-2);font-weight:600}
+
+/* ============ FOOTER ============ */
+.foot{border-top:1px solid var(--line);margin-top:24px}
+.foot__in{display:flex;align-items:center;gap:14px;padding:26px 0;flex-wrap:wrap}
+.foot .brand{font-size:14px}
+.foot__spacer{flex:1}
+.foot__meta{font-size:12.5px;color:var(--faint)}
+.foot__meta a{color:var(--accent-700);text-decoration:none;font-weight:600}
+.foot__meta a:hover{text-decoration:underline}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:880px){
+  .hero__grid{grid-template-columns:1fr;gap:36px}
+  .mock{transform:none;max-width:460px}
+  h1{font-size:42px}
+  .guide{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .hero{padding:38px 0 18px}
+  h1{font-size:34px}
+  .dlbtn{flex:1 1 100%;min-width:0}
+  .dlmeta__col{min-width:0;flex:1 1 100%}
+  .nav__link{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ TOP NAV ============ -->
+<nav class="nav">
+  <div class="wrap nav__in">
+    <div class="brand">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M8 6.5v11l9-5.5z" fill="currentColor"/></svg></span>
+      Playable Studio
+    </div>
+    <div class="nav__spacer"></div>
+    <a class="nav__link" href="#guide">Hướng dẫn cài đặt</a>
+    <a class="nav__link" data-bind="allReleases" href="#">Các phiên bản</a>
+    <span class="verpill"><span class="vdot"></span>v<span data-bind="version">—</span></span>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap hero__grid">
+    <div>
+      <span class="eyebrow">Ứng dụng desktop</span>
+      <h1>Tải Playable&nbsp;Studio</h1>
+      <p class="lede">Chuyển video gameplay thành <b>playable ads</b> đóng gói sẵn cho TikTok, Google, Mintegral và Unity — chỉ trong vài cú nhấp.</p>
+      <div class="relbadge">
+        Phiên bản <b data-bind="version">—</b>
+        <span class="sep"></span>
+        Phát hành <b data-bind="dateText">—</b>
+      </div>
+
+      <div class="dlrow">
+        <a class="dlbtn" data-bind-href="mac.url" href="#" download>
+          <span class="dlbtn__ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2 1.6-3 1.7-3.05-0.93-1.36-2.38-1.55-2.9-1.57-1.23-0.12-2.4 0.72-3.02 0.72-0.62 0-1.58-0.7-2.6-0.68-1.34 0.02-2.57 0.78-3.26 1.97-1.39 2.42-0.36 6 1 7.97 0.66 0.96 1.45 2.04 2.48 2 1-0.04 1.38-0.64 2.58-0.64 1.2 0 1.54 0.64 2.6 0.62 1.07-0.02 1.75-0.98 2.4-1.95 0.76-1.12 1.07-2.2 1.09-2.26-0.02-0.01-2.08-0.8-2.1-3.15zM14.5 6.6c0.55-0.67 0.92-1.6 0.82-2.53-0.79 0.03-1.75 0.53-2.32 1.2-0.51 0.59-0.96 1.53-0.84 2.43 0.88 0.07 1.79-0.45 2.34-1.1z"/></svg></span>
+          <span class="dlbtn__tx"><span class="dlbtn__top">Tải cho</span><span class="dlbtn__main">macOS</span></span>
+        </a>
+        <a class="dlbtn dlbtn--alt" data-bind-href="win.url" href="#" download>
+          <span class="dlbtn__ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.4l7.2-1v7.1H3zM10.2 12.4v7.2L3 18.6v-6.2zM11.2 4.25L21 3v8.5h-9.8zM21 12.5V21l-9.8-1.35V12.5z"/></svg></span>
+          <span class="dlbtn__tx"><span class="dlbtn__top">Tải cho</span><span class="dlbtn__main">Windows</span></span>
+        </a>
+      </div>
+      <div class="dlmeta">
+        <span class="dlmeta__col"><b><span data-bind="mac.size">—</span> · .dmg</b>macOS 12 Monterey trở lên</span>
+        <span class="dlmeta__col"><b><span data-bind="win.size">—</span> · .exe</b>Windows 10 trở lên (64-bit)</span>
+      </div>
+      <div class="freenote">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Miễn phí · Không cần tài khoản
+      </div>
+    </div>
+
+    <!-- app window mockup -->
+    <div class="mock" aria-hidden="true">
+      <div class="mock__bar">
+        <div class="traffic"><i></i><i></i><i></i></div>
+        <div class="mock__title"><span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M8 6.5v11l9-5.5z" fill="currentColor"/></svg></span>Playable Studio</div>
+      </div>
+      <div class="mock__body">
+        <p class="mock__label">Video nguồn</p>
+        <div class="mock__drop">
+          <span class="ph"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7.5A2.5 2.5 0 016.5 5h11A2.5 2.5 0 0120 7.5v9A2.5 2.5 0 0117.5 19h-11A2.5 2.5 0 014 16.5z" stroke="currentColor" stroke-width="1.7"/><path d="M10.5 9.6v4.8l4-2.4z" fill="currentColor"/></svg></span>
+          <span><span class="t1">gameplay_30s.mp4</span><br><span class="t2">1080×1920 · 12.4 MB</span></span>
+        </div>
+        <p class="mock__label" style="margin-top:18px">Nền tảng</p>
+        <div class="mock__plats">
+          <div class="pchip pchip--on"><span class="pchip__t" style="background:#0E0E12">T</span><span class="pchip__n">TikTok</span></div>
+          <div class="pchip pchip--on"><span class="pchip__t" style="background:#fff;color:#4285F4;border:1px solid var(--line)">G</span><span class="pchip__n">Google</span></div>
+          <div class="pchip pchip--on"><span class="pchip__t" style="background:linear-gradient(150deg,#19E3B4,#11B0D8)">M</span><span class="pchip__n">Mintegral</span></div>
+          <div class="pchip"><span class="pchip__t" style="background:#15151A">U</span><span class="pchip__n">Unity</span></div>
+        </div>
+        <div class="mock__cta"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Xuất playable ads</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ RELEASE NOTES ============ -->
+<section class="block wrap">
+  <div class="shead"><h2>Có gì mới</h2><span class="skip">Release notes</span></div>
+  <div class="relcard">
+    <div class="relcard__head">
+      <span class="tag">v<span data-bind="version">—</span></span>
+      <span class="date" data-bind="dateText">—</span>
+    </div>
+    <ul class="notes" data-bind-list="notes">
+      <!-- JS bơm <li> từ RELEASE.notes -->
+    </ul>
+  </div>
+</section>
+
+<!-- ============ FIRST-RUN GUIDE ============ -->
+<section class="block wrap" id="guide">
+  <div class="shead"><h2>Hướng dẫn chạy lần đầu</h2><span class="skip">Chỉ cần làm 1 lần</span></div>
+  <div class="guide">
+
+    <!-- macOS -->
+    <div class="gcol">
+      <div class="gcol__head">
+        <span class="osic osic--mac"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2 1.6-3 1.7-3.05-0.93-1.36-2.38-1.55-2.9-1.57-1.23-0.12-2.4 0.72-3.02 0.72-0.62 0-1.58-0.7-2.6-0.68-1.34 0.02-2.57 0.78-3.26 1.97-1.39 2.42-0.36 6 1 7.97 0.66 0.96 1.45 2.04 2.48 2 1-0.04 1.38-0.64 2.58-0.64 1.2 0 1.54 0.64 2.6 0.62 1.07-0.02 1.75-0.98 2.4-1.95 0.76-1.12 1.07-2.2 1.09-2.26-0.02-0.01-2.08-0.8-2.1-3.15zM14.5 6.6c0.55-0.67 0.92-1.6 0.82-2.53-0.79 0.03-1.75 0.53-2.32 1.2-0.51 0.59-0.96 1.53-0.84 2.43 0.88 0.07 1.79-0.45 2.34-1.1z"/></svg></span>
+        <div><div class="gt">macOS</div><div class="gs">File .dmg</div></div>
+      </div>
+      <ol class="steps">
+        <li>
+          <p class="stt">Cài đặt ứng dụng</p>
+          <p class="sdesc">Mở file <span class="path">.dmg</span> vừa tải → cửa sổ cài đặt hiện ra → kéo biểu tượng <b>Playable Studio</b> sang thư mục <span class="path">Applications</span>.</p>
+        </li>
+        <li>
+          <p class="stt">Mở app lần đầu</p>
+          <p class="sdesc">Lần đầu mở, macOS có thể báo lỗi:</p>
+          <div class="errbox"><svg viewBox="0 0 24 24" fill="none"><path d="M12 8v5m0 3h.01M10.3 4.3l-7 12.1A2 2 0 005 19.4h14a2 2 0 001.7-3L13.7 4.3a2 2 0 00-3.4 0z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>“Playable Studio” is damaged and can't be opened. You should move it to the Trash.</span></div>
+          <p class="sdesc">Bấm đóng (Cancel / OK) để tắt thông báo lỗi này.</p>
+        </li>
+        <li>
+          <p class="stt">Cho phép chạy trong System Settings</p>
+          <p class="sdesc">Mở <kbd>System Settings</kbd> → <kbd>Privacy &amp; Security</kbd> → cuộn xuống dòng <b>“Playable Studio was blocked…”</b> → bấm <kbd>Open Anyway</kbd>.</p>
+        </li>
+        <li>
+          <p class="stt">Xong!</p>
+          <div class="okbox"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Từ lần thứ 2 trở đi, app mở bình thường như mọi ứng dụng khác.</span></div>
+        </li>
+      </ol>
+    </div>
+
+    <!-- Windows -->
+    <div class="gcol">
+      <div class="gcol__head">
+        <span class="osic osic--win"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.4l7.2-1v7.1H3zM10.2 12.4v7.2L3 18.6v-6.2zM11.2 4.25L21 3v8.5h-9.8zM21 12.5V21l-9.8-1.35V12.5z"/></svg></span>
+        <div><div class="gt">Windows</div><div class="gs">File .exe</div></div>
+      </div>
+      <ol class="steps">
+        <li>
+          <p class="stt">Tải & lưu file</p>
+          <p class="sdesc">Tải file <span class="path">.exe</span> và lưu vào máy (ví dụ thư mục <span class="path">Downloads</span>).</p>
+        </li>
+        <li>
+          <p class="stt">Bỏ chặn file</p>
+          <p class="sdesc">Chuột phải vào file <span class="path">.exe</span> → <kbd>Properties</kbd> → tích vào ô <kbd>Unblock</kbd> ở cuối tab General → bấm <kbd>OK</kbd>.</p>
+        </li>
+        <li>
+          <p class="stt">Chạy lại file</p>
+          <p class="sdesc">Mở lại file <span class="path">.exe</span> để cài đặt và khởi động ứng dụng.</p>
+          <div class="okbox"><svg viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Nếu vẫn hiện cảnh báo SmartScreen, bấm <b>More info → Run anyway</b>.</span></div>
+        </li>
+      </ol>
+      <div class="tip">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 3a6 6 0 00-3.5 10.9c.5.4.8 1 .8 1.6v.5h5.4v-.5c0-.6.3-1.2.8-1.6A6 6 0 0012 3z" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 19.5h5M10.3 21.5h3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span><b>Vì sao có bước này?</b> File tải từ internet bị macOS &amp; Windows đánh dấu chưa rõ nguồn. Các bước trên chỉ cần làm <b>một lần</b> cho mỗi bản tải.</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="brand">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M8 6.5v11l9-5.5z" fill="currentColor"/></svg></span>
+      Playable Studio
+    </div>
+    <div class="foot__spacer"></div>
+    <div class="foot__meta">© <span data-bind="year">2026</span> · Phát triển bởi <a href="https://canhmv.dev" target="_blank" rel="noopener">canhmv.dev</a></div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   RELEASE — dữ liệu lấy động từ GitHub Releases của repo public.
+   Trang static (GitHub Pages) đọc trực tiếp REST API (public,
+   có CORS, không cần token).
+   ============================================================ */
+const REPO = "canhmv404/Video-Playable-Ads-Release";
+
+// Hiển thị khi API không gọi được (offline / rate-limit 60 req/giờ/IP).
+// Nút tải vẫn trỏ về releases/latest để người dùng tải thủ công.
+const FALLBACK = {
+  version: "—",
+  date: new Date().toISOString().slice(0, 10),
+  mac: { url: `https://github.com/${REPO}/releases/latest`, size: "— MB" },
+  win: { url: `https://github.com/${REPO}/releases/latest`, size: "— MB" },
+  allReleases: `https://github.com/${REPO}/releases`,
+  notes: ["Mở trang phát hành để xem chi tiết và tải bản mới nhất."],
+};
+
+function fmtSize(bytes) {
+  if (!bytes || isNaN(bytes)) return "— MB";
+  return (bytes / 1048576).toFixed(1) + " MB";
+}
+
+// Tách dòng bullet ("- " / "* ") trong release body (markdown từ CHANGELOG)
+// thành mảng notes; bỏ qua dòng tiêu đề "### ...".
+function parseNotes(body) {
+  if (!body) return [];
+  return body.split(/\r?\n/)
+    .map(l => l.trim())
+    .filter(l => /^[-*]\s+/.test(l))
+    .map(l => l.replace(/^[-*]\s+/, "").trim())
+    .filter(Boolean);
+}
+
+// Map JSON GitHub Releases → shape mà applyRelease() cần.
+function mapRelease(r) {
+  const assets = r.assets || [];
+  const byExt = ext => assets.find(a => (a.name || "").toLowerCase().endsWith(ext));
+  const dmg = byExt(".dmg"), exe = byExt(".exe");
+  const latest = `https://github.com/${REPO}/releases/latest`;
+  const notes = parseNotes(r.body);
+  return {
+    version: (r.tag_name || "").replace(/^v/, "") || "—",
+    date: (r.published_at || r.created_at || "").slice(0, 10),
+    mac: { url: dmg ? dmg.browser_download_url : latest, size: fmtSize(dmg && dmg.size) },
+    win: { url: exe ? exe.browser_download_url : latest, size: fmtSize(exe && exe.size) },
+    allReleases: `https://github.com/${REPO}/releases`,
+    notes: notes.length ? notes : FALLBACK.notes,
+  };
+}
+
+// Người dùng Windows → đưa nút Windows lên đầu + làm nút chính.
+function highlightOS() {
+  const isWin = /Win/i.test(navigator.platform || "") || /Windows/i.test(navigator.userAgent || "");
+  if (!isWin) return;
+  const row = document.querySelector(".dlrow");
+  if (!row || row.children.length < 2) return;
+  const mac = row.children[0], win = row.children[1];
+  win.classList.remove("dlbtn--alt");
+  mac.classList.add("dlbtn--alt");
+  row.insertBefore(win, mac);
+}
+
+async function loadRelease() {
+  try {
+    const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`,
+      { headers: { Accept: "application/vnd.github+json" } });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    applyRelease(mapRelease(await res.json()));
+  } catch (e) {
+    console.warn("Không tải được release, dùng fallback:", e);
+    applyRelease(FALLBACK);
+  } finally {
+    highlightOS();
+  }
+}
+
+/* ---- bind engine (đơn giản, an toàn cho Claude Code mở rộng) ---- */
+function fmtDateVi(iso){
+  const d = new Date(iso + "T00:00:00");
+  if (isNaN(d)) return iso;
+  return `${d.getDate()} tháng ${d.getMonth()+1}, ${d.getFullYear()}`;
+}
+function getPath(obj, path){ return path.split(".").reduce((o,k)=> (o==null?o:o[k]), obj); }
+
+function applyRelease(data){
+  const ctx = { ...data, dateText: fmtDateVi(data.date), year: new Date(data.date+"T00:00:00").getFullYear() || new Date().getFullYear() };
+
+  // text bindings
+  document.querySelectorAll("[data-bind]").forEach(el=>{
+    const v = getPath(ctx, el.getAttribute("data-bind"));
+    if (v != null) el.textContent = v;
+  });
+  // href bindings
+  document.querySelectorAll("[data-bind-href]").forEach(el=>{
+    const v = getPath(ctx, el.getAttribute("data-bind-href"));
+    if (v != null) el.setAttribute("href", v);
+  });
+  // "Các phiên bản" link
+  document.querySelectorAll('[data-bind="allReleases"]').forEach(el=>{
+    if (ctx.allReleases) el.setAttribute("href", ctx.allReleases);
+  });
+  // notes list
+  const list = document.querySelector('[data-bind-list="notes"]');
+  if (list && Array.isArray(ctx.notes)){
+    list.innerHTML = ctx.notes.map(n =>
+      `<li><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.6 6.9L22 9.2l-5.4 4.7L18.2 22 12 18l-6.2 4 1.6-8.1L2 9.2l7.4-0.3z" fill="currentColor"/></svg><span>${n}</span></li>`
+    ).join("");
+  }
+}
+
+loadRelease();
+</script>
+</body>
+</html>
